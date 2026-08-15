@@ -1,3 +1,5 @@
+
+
 # Inception
 
 아래와 같은 구조로 서비스들을 Docker container로 제공하는 프로젝트.
@@ -228,7 +230,7 @@ VOLUME [마운트 포인트]
 
 `Mariadb` 공식 문서에서 `Mariadb daemon`을 가동시키는 방법으로 `mysqld_safe(mariadbd_safe)`을 사용하길 추천하는데, `mysqld_safe`는 자식 프로세스로 `mariadbd`를 실행하고, 해당 프로세스를 관리해주는 역할을 함. 이때 `SIGTERM`이나 `SIGQUIT`같은 시그널을 받으면 자식인 `mariadbd`에 넘겨서 잘 종료되게 한 뒤 재시작을 시켜버림. 
 
-`Docker`로 `MariaDB container`를 관리하는 입장에서는, 서비스를 종료하고 싶을때 `signal`을 보내도 계속 살아나니 결국 `SIGKILL`으로 `MariaDB container` 를 강제종료 시켜서 이는 예상치 못한 문제를 낳을 수 있음! 따라서 `mariadbd`로 실행을 해야함.
+`Docker`로 `MariaDB container`를 관리하는 입장에서는, 서비스를 종료하고 싶을때 `signal`을 보내도 계속 살아나니 결국 `SIGKILL`로 `MariaDB container` 를 강제종료 시켜서 이는 예상치 못한 문제를 낳을 수 있음! 따라서 `mariadbd`를 직접 실행하는 것이 원칙이나, 본 프로젝트에서는 `mysqld_safe`를 사용하고 있습니다.
 
 # Wordpress + fastCGI(Common Gateway Interface)
 
@@ -253,7 +255,7 @@ Wordpress는 호스팅 서버가 따로 필요하고, DB와 연결되어 작동�
 
 ### CGI
 
-- Common Gateway Interfaced의 약자. `html`만 제공하다가 외부 앱과 상호작용을 할 필요성을 느껴서 나온 동적 페이지를 제공하기 위한 규격화된 약속. 웹서버와 서로 데이터를 주고받는 방식으로 작동함!
+- Common Gateway Interface의 약자. `html`만 제공하다가 외부 앱과 상호작용을 할 필요성을 느껴서 나온 동적 페이지를 제공하기 위한 규격화된 약속. 웹서버와 서로 데이터를 주고받는 방식으로 작동함!
 - 어떤 언어로든 작성될 수 있으며 url에 `<protocol>://<domain>/(cgi-bin/<cgi_program_name>|<program>.cgi)` 방식을 주로 씀. 만약 URL에 query string이 있으면 환경변수로 `QUERY_STRING`이 설정되어 `CGI` 프로그램에서 사용할 수 있음.
 - `CGI` 프로그램이 요청된 작업을 수행하고 `html`문서 형태로 `stdout`으로 쏴주면, 서버가 받아서 `html` 문서를 유저에게 쏴주는 방식.
     
@@ -458,13 +460,13 @@ location /backend {
 
 - NoSQL, in-memory database로 메모리에 I/O 작업을 하기 때문에 desk I/O 보다 훨씬 빠름.
 - 종료시 및 특정 시점마다 디스크에 저장하는 방식으로 작동
-- 단일 쓰레딩 모델으로 컨텍스트 스위칭이나 락의 비용이 없음.
+- 단일 쓰레딩 모델로 컨텍스트 스위칭이나 락의 비용이 없음.
 - Non-Blocking I/O 모델로 단일 쓰레드임에도 빠름
 - 어느정도 데이터가 쌓였을때, 혹은 종료할때 `dump.rdb` 란 파일에 내용을 저장하여 종료하여도 데이터가 남아있음.
 
 # FTP (File Transport Protocol)
 
-`FTP`는 파일 전송 프로토콜으로, 서버와 클라이언트 사이에 파일을 전송하기 위해 나온 것임. 1971년에 나왔으며 연결하기 위해선 로그인을 해야함(서버가 허용한 경우 익명 사용자 가능).하지만 이런 정보가 plaintext 형태로 넘어가기 때문에 보안상 상당히 취약하며, 2021년에 대부분 브라우저에서 지원을 중단하고 `SFTP`(ssh + FTP) 나 `FTPS`(FTP + TLS)를 사용함.
+`FTP`는 파일 전송 프로토콜로, 서버와 클라이언트 사이에 파일을 전송하기 위해 나온 것임. 1971년에 나왔으며 연결하기 위해선 로그인을 해야함(서버가 허용한 경우 익명 사용자 가능).하지만 이런 정보가 plaintext 형태로 넘어가기 때문에 보안상 상당히 취약하며, 2021년에 대부분 브라우저에서 지원을 중단하고 `SFTP`(ssh + FTP) 나 `FTPS`(FTP + TLS)를 사용함.
 
 이 `FTP`는  파일 전송을 위해 두개의 포트를 사용하며 한 포트는 연결을 위해 사용하고(command port)  다른 포트는 데이터 전송을 위해 사용하며(data port) 여기서 `passive mode`와 `active mode`로 나뉨.
 
